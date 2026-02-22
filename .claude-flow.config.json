@@ -1,0 +1,7 @@
+{
+  "extends": "../../../.claude-flow/config.yaml",
+  "metadata": {
+    "generatedBy": "start.sh",
+    "createdAt": "2026-02-21T15:39:31+00:00"
+  }
+}
