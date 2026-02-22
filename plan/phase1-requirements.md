@@ -1,220 +1,72 @@
-# Phase 1: Problem Analysis & Requirements - Visual Explainer
+# Phase 1: Problem Analysis & Requirements - Visual Engine Plugin
 
-**Project**: Visual Explainer for Claude-Flow
-**Version**: 1.0.0
-**Date**: 2026-02-21
+**Project**: Visual Engine Plugin for Claude-Flow (`ruflo-visual-plugin`)
+**Version**: 1.1.0
+**Date**: 2026-02-22
 **Status**: Draft
 
 ## Executive Summary
 
-The Visual Explainer is a specialized agent system designed to enhance Claude-Flow's multi-agent orchestration capabilities by processing and interpreting visual information such as diagrams, flowcharts, and other visual elements to improve decision-making processes.
+The Visual Engine Plugin (`ruflo-visual-plugin`) is a specialized extension for Claude-Flow designed to serve as the "occipital lobe and hippocampus" of the multi-agent orchestration system. Instead of acting as an independent agent, it operates as a high-performance engine for the ingestion, semantic vectorization, and structured persistence of visual assets, seamlessly integrating with Claude-Flow's core memory (AgentDB) and tool infrastructure (`@claude-flow/plugins`).
 
 ## Problem Statement
 
 ### Current Situation
-Claude-Flow's multi-agent systems currently lack specialized visual processing capabilities. While agents can handle text-based information effectively, they struggle with:
-- Processing visual diagrams and flowcharts
-- Extracting meaningful insights from visual representations
-- Maintaining visual context across agent interactions
-- Coordinating visual information with decision-making processes
+Claude-Flow's multi-agent systems use powerful multimodal models (like Claude 3.5 Sonnet) natively capable of understanding images. However, when complex visual assets (architecture diagrams, UI mockups, flowcharts) are introduced into an active swarm:
+- The raw image binary is passed to each agent independently.
+- Agents consume massive amounts of tokens re-analyzing the same image across every prompt.
+- The visual knowledge cannot be efficiently searched or referenced later by other swarms without reloading the heavy image file.
 
 ### Pain Points
-1. **Visual Information Gap**: Agents cannot effectively process diagrams, flowcharts, and visual representations that contain crucial business logic
-2. **Context Loss**: Visual information is lost between agent interactions, reducing decision quality
-3. **Manual Interpretation**: Human intervention is required to translate visual information into actionable agent instructions
-4. **Inefficient Workflows**: Teams must create separate textual descriptions of visual processes, leading to duplication and potential inconsistencies
-5. **Limited Visual Intelligence**: Lack of specialized visual analysis capabilities in agent workflows
+1. **Token Cost & Context Exhaustion**: Sending high-resolution images repeatedly to a swarm of 5-10 agents causes high API costs and rapid context window exhaustion.
+2. **Loss of Native RAG Support**: Raw binary images cannot be natively queried via standard Retrieval-Augmented Generation (RAG) systems.
+3. **Context Fragmentation**: Visual information is lost when a session ends; future agents cannot ask structural questions about previously uploaded diagrams without the source file.
 
 ### Opportunity
-Integrate a specialized Visual Explainer agent that can:
-- Process visual inputs automatically when mentioned or detected
-- Maintain visual context across agent interactions
-- Enhance decision-making quality through visual intelligence
-- Reduce manual overhead in visual-to-textual translation
-- Enable more sophisticated multi-agent workflows involving visual components
+Develop a specialized Visual Engine Plugin that processes a visual asset **once**, extracts its topology and semantic meaning, and injects it into Claude-Flow's persistent Vector Database (AgentDB). This allows all agents in the swarm to query the structured knowledge of the image semantically, bypassing the need to "see" the raw image repeatedly.
 
 ## Solution Overview
 
 ### Proposed Solution
-A Visual Explainer agent that integrates seamlessly into Claude-Flow's dynamic agent architecture to:
+A Claude-Flow plugin (`ruflo-visual-plugin`) that:
 
-1. **Auto-activate** when visual elements are mentioned or detected
-2. **Process visual information** using advanced image analysis and pattern recognition
-3. **Maintain visual memory** through distributed memory systems
-4. **Coordinate with other agents** via MCP endpoints
-5. **Enhance decision-making** by providing visual intelligence to the agent swarm
+1. **Ingests** visual assets efficiently.
+2. **Vectorizes** the asset by translating its visual semantics into structured knowledge graphs, UI topologies, or code (e.g., Mermaid JS, JSON schemas) using a single multimodal call.
+3. **Persists** this structured context into AgentDB (HNSW indexing).
+4. **Exposes** semantic RAG capabilities to the agent swarm via standard Plugin Tools (`@claude-flow/plugins` SDK).
 
 ### Key Benefits
-- **Enhanced Decision Quality**: Visual context improves agent reasoning and decision-making
-- **Automated Visual Processing**: Eliminates need for manual visual-to-textual translation
-- **Persistent Visual Context**: Visual information is retained across agent interactions
-- **Seamless Integration**: Works within existing Claude-Flow architecture patterns
-- **Improved Workflow Efficiency**: Agents can work with visual and textual information simultaneously
-
-### Success Metrics
-- **Processing Accuracy**: >95% accurate interpretation of common visual elements (flowcharts, diagrams, UI mockups)
-- **Response Time**: Visual analysis completed within 2-3 seconds for standard diagrams
-- **Context Retention**: Visual context maintained across 100% of multi-agent workflows
-- **Integration Success**: Zero disruption to existing Claude-Flow agent workflows
-- **User Adoption**: 80% of teams using Claude-Flow adopt Visual Explainer within 6 months
+- **Token Efficiency**: Agents query lightweight structural text instead of parsing heavy image binaries.
+- **Persistent RAG for Visuals**: Enables agents to search visual memory across sessions (e.g., "What color was the button in the mockup uploaded yesterday?").
+- **Cost Reduction**: Replaces $N$ multimodal inferences (where $N$ is swarm size) with $1$ multimodal inference + lightweight semantic queries.
 
 ## Functional Requirements
 
 ### Core Features
 
-#### F1: Visual Input Detection
-- **F1.1**: Auto-detect when visual elements are mentioned in agent conversations
-- **F1.2**: Support file upload of common formats (PNG, JPG, SVG, PDF diagrams)
-- **F1.3**: Process visual elements from URLs and embedded content
-- **F1.4**: Trigger activation based on keywords (diagram, flowchart, mockup, etc.)
+#### F1: Visual Asset Ingestion
+- **F1.1**: Interface for receiving visual files (PNG, JPG, SVG, PDFs) through the Claude-Flow router or swarm hooks.
+- **F1.2**: Asset normalization and preprocessing (resizing, format standardization).
 
-#### F2: Visual Analysis & Interpretation
-- **F2.1**: Extract text content from visual elements (OCR)
-- **F2.2**: Identify and classify visual element types (flowchart, diagram, UI mockup, etc.)
-- **F2.3**: Analyze relationships between visual components
-- **F2.4**: Generate textual descriptions of visual processes and workflows
-- **F2.5**: Identify decision points, data flows, and process steps
+#### F2: Semantic Vectorization
+- **F2.1**: Perform a single, deep multimodal inference pass to extract topological structure, text, and relationships.
+- **F2.2**: Translate visual models into structured formats (JSON graphs, Mermaid diagrams).
 
-#### F3: Agent Integration
-- **F3.1**: Integrate with Claude-Flow's Dynamic Agent Architecture
-- **F3.2**: Communicate via MCP endpoints with other agents
-- **F3.3**: Redirect visual processing tasks automatically
-- **F3.4**: Provide visual analysis results to requesting agents
-- **F3.5**: Support both synchronous and asynchronous processing modes
+#### F3: AgentDB Integration (Memory & Context)
+- **F3.1**: Store the vectorized visual structure in AgentDB using HNSW indexes.
+- **F3.2**: Establish cross-session retention policies for visual semantics.
 
-#### F4: Visual Memory & Context
-- **F4.1**: Store visual analysis results in distributed memory
-- **F4.2**: Maintain visual context across agent sessions
-- **F4.3**: Link related visual elements across conversations
-- **F4.4**: Enable visual context search and retrieval
-- **F4.5**: Support visual context versioning and updates
-
-#### F5: Decision Enhancement
-- **F5.1**: Provide visual insights to decision-making agents
-- **F5.2**: Highlight critical visual elements affecting decisions
-- **F5.3**: Generate visual-based recommendations
-- **F5.4**: Support visual validation of agent decisions
-
-### User Stories
-
-#### Epic 1: Agent Integration
-- **US1**: As a Claude-Flow agent, I want to automatically activate Visual Explainer when I encounter visual elements, so that I can process visual information without manual intervention
-- **US2**: As a decision-making agent, I want to receive visual analysis results, so that I can make more informed decisions
-- **US3**: As a Claude-Flow user, I want visual processing to be seamless and transparent, so that my existing workflows are not disrupted
-
-#### Epic 2: Visual Processing
-- **US4**: As a Visual Explainer agent, I want to extract text and structural information from diagrams, so that I can provide comprehensive analysis to other agents
-- **US5**: As a Visual Explainer agent, I want to identify visual patterns and relationships, so that I can provide insights beyond simple text extraction
-- **US6**: As a team member, I want to upload visual diagrams and have them automatically analyzed, so that I can integrate visual information into agent workflows
-
-#### Epic 3: Memory & Context
-- **US7**: As an agent workflow, I want visual context to persist across multiple interactions, so that decision quality is maintained throughout complex processes
-- **US8**: As a Visual Explainer agent, I want to build and maintain a visual knowledge base, so that I can provide better analysis over time
-- **US9**: As a user, I want to search and retrieve visual contexts from previous sessions, so that I can reference and build upon past visual analysis
+#### F4: Context Synthesis & Retrieval (Plugin Tools)
+- **F4.1**: Export `PluginTool` interfaces (via `@claude-flow/plugins`) such as `query_visual_memory` for the agent swarm.
+- **F4.2**: Reconstruct and synthesize answers from the cached visual schema based on natural language queries.
 
 ### Acceptance Criteria
 
-#### AC1: Visual Detection & Processing
-- System detects visual elements mentioned in conversations with 95% accuracy
-- Supports PNG, JPG, SVG, and PDF diagram formats
-- Processes standard diagrams within 2-3 seconds using multimodal LLM vision
-- Achieves >95% accuracy in text extraction and relationship interpretation via single-pass vision analysis
+#### AC1: Plugin SDK Compatibility
+- The project implements the `PluginConfig` and `LoadedPlugin` interfaces conforming to `@claude-flow/plugins@3.0.0-alpha.1`.
 
-#### AC2: Agent Integration
-- Integrates with existing Claude-Flow architecture without breaking changes
-- Communicates via standard MCP endpoint protocols
-- Supports both synchronous and asynchronous processing
-- Maintains backward compatibility with existing agent workflows
+#### AC2: Token Optimization
+- Multi-agent visual queries consume at least 70% fewer tokens after the initial ingestion phase compared to passing the raw image to 5 agents.
 
-#### AC3: Memory & Context
-- Visual context persists across agent sessions
-- Visual analysis results are searchable and retrievable
-- Memory system handles 1000+ visual elements without performance degradation
-- Context linking accuracy >90% for related visual elements
-
-## Non-Functional Requirements
-
-### Performance
-- **P1**: Visual analysis completion within 3 seconds for standard diagrams (<2MB)
-- **P2**: Memory retrieval operations complete within 500ms
-- **P3**: Support concurrent processing of up to 10 visual elements
-- **P4**: System maintains <100ms latency for agent communication
-
-### Security
-- **S1**: All visual content processed in secure, isolated environment
-- **S2**: Visual data encrypted in transit and at rest
-- **S3**: Access control integration with Claude-Flow's security model
-- **S4**: Audit logging for all visual processing activities
-- **S5**: Sensitive information detection and masking in visual content
-
-### Scalability
-- **SC1**: Horizontal scaling to handle 1000+ concurrent visual processing requests
-- **SC2**: Visual memory storage scales to 100GB+ with efficient retrieval
-- **SC3**: Agent integration supports 50+ concurrent agent workflows
-- **SC4**: Performance maintains under 3x normal Claude-Flow agent load
-
-### Reliability
-- **R1**: 99.9% uptime for visual processing services
-- **R2**: Graceful degradation when visual processing is unavailable
-- **R3**: Automatic retry mechanisms for failed visual analysis
-- **R4**: Health monitoring and alerting for visual processing components
-- **R5**: Backup and recovery for visual memory data
-
-## Technical Constraints
-
-### Integration Constraints
-- Must integrate with existing Claude-Flow Dynamic Agent Architecture
-- Must use MCP endpoints for agent communication
-- Must support Claude-Flow's distributed memory system
-- Must maintain compatibility with existing hook systems
-
-### Technology Constraints
-- Built on Node.js/TypeScript (consistent with Claude-Flow)
-- Uses existing Claude-Flow security and authentication patterns
-- Leverages Claude-Flow's monitoring and logging infrastructure
-- Compatible with Claude-Flow's deployment and scaling mechanisms
-
-### Performance Constraints
-- Visual processing must not block agent workflows
-- Memory usage must not exceed 2GB per Visual Explainer instance
-- Network bandwidth usage limited to 100MB/hour per instance
-- Storage growth limited to 1GB/day for visual memory
-
-## Dependencies
-
-### Internal Dependencies
-- Claude-Flow Dynamic Agent Architecture
-- Claude-Flow MCP endpoint framework
-- Claude-Flow distributed memory system
-- Claude-Flow security and authentication systems
-
-### External Dependencies
-- Claude 3.5 Sonnet multimodal vision API for native visual analysis
-- Image preprocessing library (e.g., Sharp) for format conversion and optimization
-- Vector similarity search for visual context matching (HNSW indexing via AgentDB)
-- Structured JSON parsing for LLM vision outputs
-
-## Risk Assessment
-
-### High Risks
-- **R1**: Multimodal LLM API rate limits impact performance - *Mitigation: Request batching, caching, fallback processing*
-- **R2**: Performance impact on existing Claude-Flow systems - *Mitigation: Isolated processing, resource limits*
-- **R3**: Visual memory storage growth exceeds capacity - *Mitigation: Automated cleanup, compression, tiered storage*
-
-### Medium Risks
-- **R4**: Integration complexity with existing agent workflows - *Mitigation: Phased rollout, extensive testing*
-- **R5**: Vision API costs scale with usage volume - *Mitigation: Intelligent caching, context reuse, usage monitoring*
-
-### Low Risks
-- **R6**: User adoption slower than expected - *Mitigation: Training, documentation, success showcases*
-
-## Next Steps
-
-This requirements document serves as the foundation for Phase 2 (DDD Strategic Design). Key areas for architectural consideration:
-
-1. **Bounded Contexts**: Visual Processing, Agent Integration, Memory Management, Decision Enhancement
-2. **Domain Events**: Visual Content Detected, Analysis Completed, Context Updated
-3. **Integration Patterns**: How Visual Explainer fits into existing Claude-Flow agent orchestration
-
----
-*Document generated using Idea-to-PRD Skill v1.0.0*
+#### AC3: Semantic Retrieval
+- Successfully retrieves accurate structural information from AgentDB about a previously ingested image without access to the source image file, completing the query in <500ms.
