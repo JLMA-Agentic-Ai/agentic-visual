@@ -1,7 +1,7 @@
-# Phase 2: DDD Strategic Design - Visual Explainer
+# Phase 2: DDD Strategic Design - Visual Engine Plugin
 
-**Project**: Visual Explainer for Claude-Flow
-**Domain**: Multi-Agent Visual Intelligence
+**Project**: Visual Engine Plugin for Claude-Flow (`ruflo-visual-plugin`)
+**Domain**: Multi-Agent Visual Intelligence Plugin
 **Analysis Date**: 2026-02-22
 **Version**: 1.0
 **Status**: Draft
@@ -18,7 +18,7 @@
 ## Executive Summary
 
 ### Domain Overview
-The Visual Explainer domain encompasses the automated processing, interpretation, and contextualization of visual information within Claude-Flow's multi-agent orchestration system. This domain bridges the gap between visual data (diagrams, flowcharts, UI mockups) and agent decision-making processes.
+The Visual Engine Plugin domain encompasses the automated processing, interpretation, and contextualization of visual information within Claude-Flow's multi-agent orchestration system through native plugin integration. This domain bridges the gap between visual data (diagrams, flowcharts, UI mockups) and agent decision-making processes via hook-driven automation.
 
 ### Key Business Value
 - **Enhanced Decision Quality**: Agents can incorporate visual context into reasoning
@@ -26,31 +26,31 @@ The Visual Explainer domain encompasses the automated processing, interpretation
 - **Persistent Visual Intelligence**: Visual context maintains across agent interactions
 
 ### Strategic Importance
-Critical enabler for sophisticated multi-agent workflows involving visual components, positioning Claude-Flow as the only orchestration system with native visual intelligence capabilities.
+Critical enabler for sophisticated multi-agent workflows involving visual components, positioning Claude-Flow as the only orchestration system with native visual intelligence plugin capabilities. Eliminates token-heavy visual processing through semantic vectorization and persistent AgentDB integration.
 
 ---
 
 ## Problem Space Analysis
 
 ### Business Problem
-Multi-agent systems currently operate in a text-only paradigm, missing critical information encoded in visual formats. This creates workflow gaps where human intervention is required to translate visual information, reducing automation effectiveness and decision quality.
+Claude-Flow's multi-agent systems can natively process visual content via multimodal LLMs, but suffer from token inefficiency and context exhaustion when complex visual assets are repeatedly analyzed across swarm members. Raw visual binaries cannot be efficiently searched or referenced through standard RAG systems, creating persistent memory and performance gaps.
 
 ### Current Pain Points
-- **Context Fragmentation**: Visual information isolated from agent reasoning
-  - Impact: High
-  - Frequency: Frequent
-- **Manual Translation Overhead**: Human-required visual interpretation
-  - Impact: High
-  - Frequency: Constant
-- **Decision Quality Degradation**: Agents lack visual context for optimal decisions
+- **Token Cost & Context Exhaustion**: Sending high-resolution visuals to swarm of 5-10 agents causes massive API costs
   - Impact: Critical
+  - Frequency: Constant
+- **Loss of RAG Support**: Raw binary images cannot be queried via standard retrieval systems
+  - Impact: High
   - Frequency: Frequent
-- **Workflow Inefficiency**: Duplicated effort in visual documentation
+- **Context Fragmentation**: Visual knowledge lost when sessions end, agents cannot reference previous visual analysis
+  - Impact: High
+  - Frequency: Frequent
+- **Processing Inefficiency**: Same visual assets re-analyzed repeatedly across agent interactions
   - Impact: Medium
-  - Frequency: Occasional
+  - Frequency: Constant
 
 ### Success Vision
-Agents seamlessly process visual and textual information as unified context, enabling fully automated workflows involving complex visual components with human-level comprehension accuracy.
+Visual assets processed once and semantically vectorized for persistent AgentDB storage, enabling all agents to query visual knowledge through RAG systems without token-heavy re-analysis, achieving 150x faster visual context retrieval with human-level comprehension accuracy.
 
 ---
 
@@ -58,61 +58,61 @@ Agents seamlessly process visual and textual information as unified context, ena
 
 ### Core Domain Terms
 
-#### Visual Element
-- **Definition**: Any image-based content containing information relevant to agent decision-making
-- **Context**: Input to visual processing pipeline
-- **Aliases**: Visual Asset, Image Content, Diagram
-- **Related Terms**: Visual Analysis, Visual Context
+#### Visual Asset
+- **Definition**: Any image-based content uploaded or referenced in Claude-Flow that triggers plugin processing hooks
+- **Context**: Input trigger for hook-driven processing pipeline
+- **Aliases**: Visual Element, Image Content, Visual Artifact
+- **Related Terms**: Asset Ingestion, Hook Trigger, Visual Context
 
-#### Visual Analysis
-- **Definition**: The process of extracting structured information from visual elements using multimodal LLM capabilities
-- **Context**: Core domain service operation
-- **Aliases**: Visual Processing, Image Interpretation
-- **Related Terms**: Visual Element, Visual Context
+#### Semantic Vectorization
+- **Definition**: The process of extracting structured semantic embeddings from visual assets using multimodal LLM capabilities for AgentDB storage
+- **Context**: Core plugin processing operation
+- **Aliases**: Visual Embedding, Asset Processing, Semantic Analysis
+- **Related Terms**: Visual Asset, Vector Storage, HNSW Indexing
 
 #### Visual Context
-- **Definition**: Structured representation of visual information that persists across agent interactions
-- **Context**: Domain entity in memory subsystem
-- **Aliases**: Visual Memory, Visual State
-- **Related Terms**: Context Retention, Visual History
+- **Definition**: HNSW-indexed semantic representation of visual information stored in AgentDB for cross-session agent access
+- **Context**: Persistent domain entity in unified memory system
+- **Aliases**: Visual Memory, Semantic Context, Visual Knowledge
+- **Related Terms**: Context Persistence, AgentDB Storage, Vector Retrieval
 
-#### Agent Integration Point
-- **Definition**: MCP endpoint through which agents request and receive visual analysis services
-- **Context**: Boundary between Visual Explainer and Claude-Flow ecosystem
-- **Aliases**: MCP Interface, Agent Gateway
-- **Related Terms**: Agent Communication, Service Integration
+#### Plugin Hook Integration
+- **Definition**: Event-driven integration points where plugin handlers automatically enhance agent workflows with visual intelligence
+- **Context**: Boundary between plugin hooks and Claude-Flow agent execution
+- **Aliases**: Hook Trigger, Event Integration, Plugin Interface
+- **Related Terms**: Hook Events, Agent Enhancement, Context Injection
 
 #### Context Linking
-- **Definition**: The process of connecting related visual elements across conversations and workflows
-- **Context**: Memory management operation
-- **Aliases**: Visual Relationship Mapping, Context Association
-- **Related Terms**: Visual Context, Memory Retrieval
+- **Definition**: HNSW-powered semantic similarity connections between related visual assets across sessions and workflows
+- **Context**: AgentDB vector relationship operation
+- **Aliases**: Semantic Linking, Vector Association, Visual Relationship Graph
+- **Related Terms**: Visual Context, Similarity Search, Cross-Reference Discovery
 
 ### Business Rules Vocabulary
 
-#### Auto-Activation Rule
-- **Rule**: Visual Explainer activates when visual elements are detected or mentioned in agent conversations
-- **Trigger**: Visual element detection keywords or file uploads
-- **Outcome**: Visual processing pipeline initialization
-- **Exceptions**: Disabled contexts, resource constraints
+#### Auto-Processing Hook Rule
+- **Rule**: Visual Engine Plugin automatically processes visual assets via `post-file-upload` hooks
+- **Trigger**: File upload matching visual asset patterns (*.png, *.jpg, *.svg, *.pdf)
+- **Outcome**: Semantic vectorization and AgentDB storage
+- **Exceptions**: File size limits, processing timeout, hook failures
 
-#### Context Retention Rule
-- **Rule**: Visual analysis results persist in distributed memory for future agent access
-- **Trigger**: Successful visual analysis completion
-- **Outcome**: Visual context stored with searchable metadata
-- **Exceptions**: Storage capacity limits, retention policy expiration
+#### Context Persistence Rule
+- **Rule**: Visual semantic embeddings persist in AgentDB with HNSW indexing for cross-session access
+- **Trigger**: Successful semantic vectorization completion
+- **Outcome**: Visual context stored in `visual-contexts` namespace with metadata
+- **Exceptions**: Storage capacity limits, AgentDB unavailability
 
-#### Integration Transparency Rule
-- **Rule**: Visual processing occurs without disrupting existing agent workflows
-- **Trigger**: Agent requests visual processing
-- **Outcome**: Visual analysis provided via standard MCP protocol
-- **Exceptions**: System unavailability requires graceful degradation
+#### Workflow Transparency Rule
+- **Rule**: Plugin hook processing occurs transparently without disrupting agent workflows
+- **Trigger**: Hook events during agent execution lifecycle
+- **Outcome**: Visual intelligence automatically injected via `pre-agent-task` hooks
+- **Exceptions**: Hook timeouts trigger graceful degradation with fallback context
 
 ### Process Terminology
-- **Visual Pipeline**: End-to-end visual element processing workflow
-- **Context Synthesis**: Combining visual and textual information for agent consumption
-- **Memory Consolidation**: Storing visual context in distributed memory system
-- **Agent Orchestration**: Coordinating visual processing with multi-agent workflows
+- **Asset Ingestion Pipeline**: Hook-driven visual asset detection and processing workflow
+- **Semantic Vectorization**: Converting visual assets to searchable semantic embeddings
+- **AgentDB Consolidation**: Storing visual vectors in HNSW-indexed AgentDB namespace
+- **Context Enhancement**: Automatic injection of visual intelligence into agent workflows
 
 ---
 
@@ -172,9 +172,9 @@ Core domain responsible for analyzing visual elements and extracting structured 
 - **Visual Memory Context**: Customer-Supplier
   - Direction: Upstream
   - Protocol: Event-driven (Visual Analysis Completed)
-- **Agent Integration Context**: Customer-Supplier
+- **Plugin Integration Context**: Event-Driven Integration
   - Direction: Upstream
-  - Protocol: MCP Request-Response
+  - Protocol: Hook Event Triggers
 
 ---
 
@@ -232,72 +232,72 @@ Manages persistent storage and retrieval of visual context using Claude-Flow's d
 - **Visual Processing Context**: Customer-Supplier
   - Direction: Downstream
   - Protocol: Event-driven (Store Visual Context)
-- **Agent Integration Context**: Open Host Service
+- **Plugin Integration Context**: Direct AgentDB Access
   - Direction: Bidirectional
-  - Protocol: Memory Query API
+  - Protocol: Native AgentDB with HNSW Indexing
 
 ---
 
-### Agent Integration Context
+### Plugin Integration Context
 
 #### Context Description
-Provides seamless integration between Visual Explainer capabilities and Claude-Flow's agent ecosystem through MCP protocol. Manages agent communication, request routing, and service discovery.
+Provides seamless integration between Visual Engine Plugin capabilities and Claude-Flow's agent ecosystem through native hook-driven architecture. Manages plugin lifecycle, hook event registration, and agent context enhancement.
 
 #### Core Responsibilities
-- MCP endpoint implementation for visual services
-- Agent request authentication and authorization
-- Service discovery and capability advertisement
-- Load balancing and request queuing
-- Integration health monitoring
+- Plugin hook registration and lifecycle management
+- Hook event triggering and handler coordination
+- Agent context enhancement and injection
+- Plugin command implementation and namespacing
+- Hook performance monitoring and optimization
 
 #### Ubiquitous Language (Local)
-- **MCP Request**: Agent request for visual processing services
-- **Service Endpoint**: Available visual processing capability
-- **Agent Session**: Authenticated agent communication session
-- **Request Queue**: Pending visual processing requests
-- **Service Registry**: Available visual processing capabilities
+- **Hook Event**: Lifecycle event that triggers plugin handler execution
+- **Plugin Command**: Namespaced command available to agents (`visual-engine:command`)
+- **Hook Context**: Plugin execution environment with AgentDB and session access
+- **Context Enhancement**: Automatic injection of visual intelligence into agent workflows
+- **Hook Handler**: JavaScript function that processes specific lifecycle events
 
 #### Key Entities
-- **AgentRequest**: Incoming request from Claude-Flow agent
-- **ServiceEndpoint**: Available visual processing service
-- **ProcessingSession**: Active visual processing workflow
-- **IntegrationHealth**: System availability and performance status
+- **HookEvent**: Lifecycle event triggering plugin processing
+- **PluginCommand**: Namespaced command registered by plugin
+- **HookContext**: Execution environment with agent session and memory access
+- **ContextEnhancement**: Visual intelligence injected into agent workflows
 
 #### Business Capabilities
-- **Service Discovery**: Expose visual processing capabilities to agents
+- **Hook Registration**: Register plugin handlers for Claude-Flow lifecycle events
   - Complexity: Low
-  - Business Value: High
-- **Request Routing**: Direct agent requests to appropriate processors
+  - Business Value: Critical
+- **Context Enhancement**: Automatically inject visual intelligence into agent workflows
   - Complexity: Medium
   - Business Value: Critical
-- **Session Management**: Handle concurrent agent interactions
-  - Complexity: Medium
+- **Command Processing**: Handle manual visual processing commands
+  - Complexity: Low
   - Business Value: High
-- **Health Monitoring**: Track integration performance and availability
+- **Performance Monitoring**: Track hook execution times and success rates
   - Complexity: Low
   - Business Value: Medium
 
 #### Data Ownership
-- **Agent Requests**: Owns
-- **Service Metadata**: Owns
-- **Integration Metrics**: Owns
-- **Agent Context**: Consumes
+- **Hook Events**: Owns
+- **Plugin Commands**: Owns
+- **Hook Metrics**: Owns
+- **Agent Context**: Enhances
 
 #### Team Ownership
-- **Owning Team**: Integration Team
+- **Owning Team**: Plugin Development Team
 - **Team Size**: 2 members
 - **Stakeholders**: Claude-Flow Core Team, Visual Intelligence Team
 
 #### Integration Points
-- **Visual Processing Context**: Customer-Supplier
+- **Visual Processing Context**: Event-Driven Hook Trigger
   - Direction: Downstream
-  - Protocol: Processing Request Queue
-- **Visual Memory Context**: Conformist
-  - Direction: Downstream
-  - Protocol: Memory Query API
-- **Claude-Flow Core**: Customer-Supplier
-  - Direction: Downstream
-  - Protocol: MCP Standard
+  - Protocol: Hook Event (`post-file-upload`, `pre-agent-task`)
+- **Visual Memory Context**: Direct AgentDB Access
+  - Direction: Bidirectional
+  - Protocol: AgentDB Query API with HNSW indexing
+- **Claude-Flow Core**: Plugin SDK Integration
+  - Direction: Embedded
+  - Protocol: Native Plugin Hook System
 
 ---
 
@@ -358,9 +358,9 @@ Transforms visual analysis results into actionable insights for agent decision-m
 - **Visual Memory Context**: Customer-Supplier
   - Direction: Downstream
   - Protocol: Context Retrieval API
-- **Agent Integration Context**: Open Host Service
+- **Plugin Integration Context**: Hook Context Injection
   - Direction: Upstream
-  - Protocol: Decision Enhancement API
+  - Protocol: Context Enhancement via Hook Events
 
 ---
 
@@ -369,56 +369,58 @@ Transforms visual analysis results into actionable insights for agent decision-m
 ### Relationship Matrix
 | Context A | Context B | Relationship | Integration Pattern | Complexity |
 |-----------|-----------|--------------|-------------------|------------|
-| Visual Processing | Visual Memory | Customer-Supplier | Event-driven Storage | Medium |
-| Visual Processing | Agent Integration | Customer-Supplier | Request-Response Queue | Low |
-| Visual Memory | Agent Integration | Open Host Service | Memory Query API | Medium |
-| Decision Enhancement | Visual Processing | Customer-Supplier | Analysis Results Stream | Medium |
-| Decision Enhancement | Visual Memory | Customer-Supplier | Context Retrieval API | Low |
-| Decision Enhancement | Agent Integration | Open Host Service | Decision Enhancement API | Medium |
+| Visual Processing | Visual Memory | Event-Driven | AgentDB Storage Events | Low |
+| Visual Processing | Plugin Integration | Hook-Driven | Hook Event Triggers | Low |
+| Visual Memory | Plugin Integration | Direct Access | Native AgentDB with HNSW | Low |
+| Decision Enhancement | Visual Processing | Event-Driven | Analysis Results Stream | Medium |
+| Decision Enhancement | Visual Memory | Direct Access | Context Retrieval via AgentDB | Low |
+| Decision Enhancement | Plugin Integration | Hook Context | Context Enhancement Injection | Low |
 
 ### Strategic Design Patterns
 
-#### Customer-Supplier Relationships
-- **Customer**: Agent Integration Context
-- **Supplier**: Visual Processing Context
-- **Interface**: MCP-compliant visual processing requests
-- **SLA**: 3-second response time, 95% accuracy
+#### Hook-Driven Event Integration
+- **Plugin Integration Context** triggers Visual Processing Context
+- **Event Pattern**: `post-file-upload` hook triggers semantic vectorization
+- **Interface**: Hook context with file metadata and AgentDB access
+- **SLA**: <0.5ms hook execution, 2-3s multimodal LLM processing
 
-- **Customer**: Visual Memory Context
-- **Supplier**: Visual Processing Context
-- **Interface**: Visual analysis result events
-- **SLA**: 100% storage reliability, sub-500ms retrieval
+- **Visual Processing Context** stores results in Visual Memory Context
+- **Event Pattern**: Automatic AgentDB storage after successful analysis
+- **Interface**: Direct AgentDB write with HNSW indexing
+- **SLA**: 100% storage reliability, <100ms AgentDB operations
 
-#### Open Host Services
-- **Host**: Visual Memory Context
-- **Service**: Visual Context Query API
-- **Consumers**: Agent Integration, Decision Enhancement
-- **Interface**: HNSW-indexed similarity search with structured queries
+#### Direct AgentDB Integration
+- **Service**: Visual Memory Context via AgentDB
+- **Access Pattern**: Direct HNSW-indexed vector search
+- **Consumers**: Plugin Integration, Decision Enhancement contexts
+- **Interface**: Native AgentDB queries with semantic similarity search
 
-- **Host**: Decision Enhancement Context
-- **Service**: Visual Decision Support API
-- **Consumers**: Agent Integration Context
-- **Interface**: Insight generation and recommendation services
+- **Service**: Decision Enhancement Context via Hook Context Injection
+- **Access Pattern**: `pre-agent-task` hooks enhance agent context
+- **Consumers**: Plugin Integration Context
+- **Interface**: Automatic context enhancement with visual intelligence
 
 ---
 
 ## Next Steps
 
-This strategic design identifies four bounded contexts with clear responsibilities and integration patterns.
+This strategic design identifies four bounded contexts with native plugin integration patterns and hook-driven architecture.
 
 **Phase 3 Focus Areas:**
-1. **Architecture Decisions**: Technology choices for each context
-2. **Integration Patterns**: Detailed MCP endpoint design
-3. **Data Flow Architecture**: Event sourcing and CQRS patterns
-4. **Security Architecture**: Authentication, authorization, and data protection
+1. **Plugin Architecture Decisions**: Hook handler implementation and plugin structure
+2. **Hook Integration Patterns**: Lifecycle event registration and context enhancement
+3. **AgentDB Data Flow**: Vector storage and HNSW indexing optimization
+4. **Plugin Security Architecture**: Hook context isolation and AgentDB access control
 
 **Key Architectural Questions for Phase 3:**
-- How should visual context be partitioned across memory namespaces?
-- What are the optimal batch sizes for multimodal LLM API calls?
-- How should we handle partial failures in the visual processing pipeline?
-- What security measures are needed for visual content handling?
+- How should visual contexts be namespaced within AgentDB for optimal isolation?
+- What are the optimal hook debouncing strategies for high-frequency asset uploads?
+- How should plugin hooks handle graceful degradation when multimodal LLM APIs are unavailable?
+- What AgentDB access patterns provide the best performance for visual similarity search?
+- How should plugin commands be structured for manual visual analysis and debugging?
 
 ---
 *Analysis Generated: 2026-02-22*
-*Generator: Idea-to-PRD Skill v1.0.0*
-*Domain Model Hash: visual-explainer-strategic-v1*
+*Generator: Dual Swarm Approach - Stage 2 Strategic Refactoring*
+*Architecture: Plugin Hook-Driven Integration*
+*Domain Model Hash: visual-engine-plugin-strategic-v2*
