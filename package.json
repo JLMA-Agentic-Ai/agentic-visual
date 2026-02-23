@@ -1,0 +1,113 @@
+{
+  "name": "@claude-flow/visual-engine-plugin",
+  "version": "1.0.0",
+  "description": "Visual Engine Plugin for Claude-Flow - Multimodal LLM semantic vectorization",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:integration": "tsx src/integration-tests/run-integration-tests.ts",
+    "test:integration:verbose": "INTEGRATION_TEST_VERBOSE=1 tsx src/integration-tests/run-integration-tests.ts",
+    "test:integration:build": "npm run build && node dist/integration-tests/run-integration-tests.js",
+    "test:integration:demo": "npx tsx src/integration-tests/quick-demo.ts",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "claude-flow",
+    "visual-processing",
+    "multimodal-llm",
+    "semantic-vectorization",
+    "plugin",
+    "agent-intelligence"
+  ],
+  "author": "Claude-Flow Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ruvnet/claude-flow-visual-plugin.git"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0",
+    "sharp": "^0.33.1",
+    "lru-cache": "^10.1.0",
+    "p-queue": "^8.0.1",
+    "p-retry": "^6.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/jest": "^29.5.8",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "eslint": "^8.54.0",
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "jest-html-reporters": "^3.1.7",
+    "rimraf": "^5.0.5",
+    "ts-jest": "^29.1.1",
+    "tsx": "^4.6.1",
+    "typescript": "^5.3.3"
+  },
+  "peerDependencies": {
+    "@claude-flow/core": ">=3.0.0",
+    "@claude-flow/plugins": ">=3.0.0-alpha.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "jest": {
+    "preset": "ts-jest/presets/default-esm",
+    "extensionsToTreatAsEsm": [".ts"],
+    "testEnvironment": "node",
+    "roots": ["<rootDir>/src"],
+    "testMatch": ["**/__tests__/**/*.ts", "**/?(*.)+(spec|test).ts"],
+    "collectCoverageFrom": [
+      "src/**/*.ts",
+      "!src/**/*.d.ts",
+      "!src/**/*.test.ts",
+      "!src/**/__tests__/**"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 80,
+        "functions": 80,
+        "lines": 80,
+        "statements": 80
+      }
+    },
+    "moduleNameMapping": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    }
+  },
+  "eslintConfig": {
+    "extends": [
+      "@typescript-eslint/recommended",
+      "eslint:recommended"
+    ],
+    "parser": "@typescript-eslint/parser",
+    "plugins": ["@typescript-eslint"],
+    "parserOptions": {
+      "ecmaVersion": 2022,
+      "sourceType": "module"
+    },
+    "rules": {
+      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-unused-vars": "error",
+      "prefer-const": "error",
+      "no-console": "warn"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ]
+}

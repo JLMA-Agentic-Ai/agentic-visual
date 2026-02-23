@@ -1,0 +1,167 @@
+{
+  "$schema": "https://api.claude-flow.ai/schemas/hooks/v3.json",
+  "version": "3.0.0",
+  "plugin": "visual-engine-plugin",
+  "namespace": "visual-engine",
+  "hooks": {
+    "post-file-upload": {
+      "description": "Automatically process visual assets after file upload",
+      "priority": 100,
+      "timeout": 500,
+      "handler": "./handlers/post-file-upload.js",
+      "patterns": [
+        "*.png",
+        "*.jpg",
+        "*.jpeg",
+        "*.svg",
+        "*.pdf",
+        "*.gif",
+        "*.webp"
+      ],
+      "conditions": {
+        "fileSize": {
+          "max": "50MB"
+        },
+        "mimeTypes": [
+          "image/png",
+          "image/jpeg",
+          "image/svg+xml",
+          "application/pdf",
+          "image/gif",
+          "image/webp"
+        ]
+      },
+      "debounce": {
+        "enabled": true,
+        "window": 1000,
+        "maxPending": 10
+      },
+      "performance": {
+        "targetExecutionTime": "0.5ms",
+        "maxExecutionTime": "2ms",
+        "failureThreshold": 0.01
+      },
+      "recovery": {
+        "retries": 2,
+        "backoff": "exponential",
+        "gracefulDegradation": true
+      }
+    },
+    "pre-agent-task": {
+      "description": "Inject visual context before agent task execution",
+      "priority": 90,
+      "timeout": 300,
+      "handler": "./handlers/pre-agent-task.js",
+      "patterns": ["*"],
+      "conditions": {
+        "agentTypes": [
+          "coder",
+          "reviewer",
+          "planner",
+          "researcher",
+          "architecture"
+        ],
+        "taskTypes": [
+          "analysis",
+          "implementation",
+          "design",
+          "review"
+        ]
+      },
+      "debounce": {
+        "enabled": true,
+        "window": 200,
+        "maxPending": 50
+      },
+      "performance": {
+        "targetExecutionTime": "0.3ms",
+        "maxExecutionTime": "1ms",
+        "failureThreshold": 0.005
+      },
+      "recovery": {
+        "retries": 1,
+        "backoff": "linear",
+        "gracefulDegradation": true
+      }
+    },
+    "post-visual-analysis": {
+      "description": "Store visual analysis results in AgentDB after processing",
+      "priority": 80,
+      "timeout": 100,
+      "handler": "./handlers/post-visual-analysis.js",
+      "patterns": ["*"],
+      "conditions": {
+        "analysisComplete": true,
+        "hasSemanticVectors": true
+      },
+      "debounce": {
+        "enabled": false
+      },
+      "performance": {
+        "targetExecutionTime": "0.1ms",
+        "maxExecutionTime": "0.5ms",
+        "failureThreshold": 0.001
+      },
+      "recovery": {
+        "retries": 3,
+        "backoff": "exponential",
+        "gracefulDegradation": false
+      }
+    },
+    "pre-agent-spawn": {
+      "description": "Enhance agent context with relevant visual intelligence",
+      "priority": 95,
+      "timeout": 200,
+      "handler": "./handlers/pre-agent-spawn.js",
+      "patterns": ["*"],
+      "conditions": {
+        "hasVisualContext": true,
+        "agentTypes": [
+          "coder",
+          "reviewer",
+          "planner",
+          "researcher"
+        ]
+      },
+      "debounce": {
+        "enabled": true,
+        "window": 100,
+        "maxPending": 20
+      },
+      "performance": {
+        "targetExecutionTime": "0.2ms",
+        "maxExecutionTime": "0.8ms",
+        "failureThreshold": 0.002
+      },
+      "recovery": {
+        "retries": 1,
+        "backoff": "linear",
+        "gracefulDegradation": true
+      }
+    }
+  },
+  "global": {
+    "executionOrder": [
+      "pre-agent-spawn",
+      "pre-agent-task",
+      "post-file-upload",
+      "post-visual-analysis"
+    ],
+    "maxConcurrentHooks": 10,
+    "defaultTimeout": 500,
+    "monitoring": {
+      "enabled": true,
+      "metricsNamespace": "visual-engine-hooks",
+      "performanceTracking": true,
+      "errorReporting": true
+    },
+    "recovery": {
+      "globalFailureThreshold": 0.05,
+      "circuitBreakerTimeout": 30000,
+      "healthCheck": {
+        "enabled": true,
+        "interval": 5000
+      }
+    }
+  }
+}

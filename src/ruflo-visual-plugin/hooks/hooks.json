@@ -1,0 +1,168 @@
+{
+  "version": "3.0",
+  "description": "Visual Engine Plugin Hook Configuration",
+  "hooks": {
+    "post-file-upload": {
+      "handler": "./visual-detector.js",
+      "description": "Detect visual assets and trigger processing pipeline",
+      "enabled": true,
+      "priority": "high",
+      "async": true,
+      "debounce": {
+        "enabled": true,
+        "window": 1000,
+        "maxPending": 10
+      },
+      "filters": {
+        "fileTypes": [
+          "image/jpeg", "image/png", "image/gif", "image/webp",
+          "image/svg+xml", "application/pdf"
+        ],
+        "maxFileSize": "10MB",
+        "pathPatterns": ["!*/node_modules/**", "!*/.git/**"]
+      },
+      "errorHandling": {
+        "retries": 3,
+        "retryDelay": 1000,
+        "fallback": "log-only"
+      }
+    },
+    "visual-processing": {
+      "handler": "./visual-processor.js",
+      "description": "Process visual assets using multimodal LLM analysis",
+      "enabled": true,
+      "priority": "medium",
+      "async": true,
+      "timeout": 10000,
+      "concurrency": 3,
+      "errorHandling": {
+        "retries": 2,
+        "retryDelay": 2000,
+        "fallback": "cache-previous"
+      }
+    },
+    "post-visual-analysis": {
+      "handler": "./memory-manager.js",
+      "description": "Store visual analysis results in AgentDB with HNSW indexing",
+      "enabled": true,
+      "priority": "high",
+      "async": true,
+      "timeout": 5000,
+      "errorHandling": {
+        "retries": 3,
+        "retryDelay": 500,
+        "fallback": "temporary-storage"
+      }
+    },
+    "pre-agent-task": {
+      "handler": "./context-injector.js",
+      "description": "Inject relevant visual context into agent workflows",
+      "enabled": true,
+      "priority": "critical",
+      "async": false,
+      "timeout": 200,
+      "caching": {
+        "enabled": true,
+        "ttl": 300,
+        "keyGenerator": "agent-task-context"
+      },
+      "errorHandling": {
+        "retries": 2,
+        "retryDelay": 100,
+        "fallback": "continue-without-context"
+      }
+    },
+    "plugin-health-check": {
+      "handler": "./health-monitor.js",
+      "description": "Monitor plugin health and performance metrics",
+      "enabled": true,
+      "priority": "low",
+      "async": true,
+      "schedule": {
+        "interval": 60000,
+        "immediate": false
+      },
+      "errorHandling": {
+        "retries": 1,
+        "retryDelay": 5000,
+        "fallback": "disable-monitoring"
+      }
+    },
+    "pre-session-start": {
+      "handler": "./session-initializer.js",
+      "description": "Initialize visual context for new agent sessions",
+      "enabled": true,
+      "priority": "medium",
+      "async": true,
+      "timeout": 1000,
+      "errorHandling": {
+        "retries": 2,
+        "retryDelay": 1000,
+        "fallback": "skip-initialization"
+      }
+    },
+    "post-session-end": {
+      "handler": "./session-cleanup.js",
+      "description": "Clean up temporary visual data after session ends",
+      "enabled": true,
+      "priority": "low",
+      "async": true,
+      "timeout": 2000,
+      "errorHandling": {
+        "retries": 1,
+        "retryDelay": 2000,
+        "fallback": "schedule-cleanup"
+      }
+    }
+  },
+  "globalSettings": {
+    "maxConcurrentHooks": 10,
+    "defaultTimeout": 5000,
+    "enableMetrics": true,
+    "logLevel": "info",
+    "gracefulShutdown": {
+      "enabled": true,
+      "timeout": 10000
+    }
+  },
+  "eventRouting": {
+    "patterns": [
+      {
+        "event": "file-upload",
+        "condition": "isVisualAsset(context.file)",
+        "hooks": ["post-file-upload"]
+      },
+      {
+        "event": "visual-asset-detected",
+        "hooks": ["visual-processing"]
+      },
+      {
+        "event": "visual-analysis-complete",
+        "hooks": ["post-visual-analysis"]
+      },
+      {
+        "event": "agent-task-start",
+        "condition": "requiresVisualContext(context.task)",
+        "hooks": ["pre-agent-task"]
+      }
+    ]
+  },
+  "monitoring": {
+    "metrics": {
+      "hookExecutionTime": true,
+      "hookSuccessRate": true,
+      "errorFrequency": true,
+      "memoryUsage": true
+    },
+    "alerts": {
+      "highErrorRate": {
+        "threshold": 0.1,
+        "action": "notify-admin"
+      },
+      "slowExecution": {
+        "threshold": 1000,
+        "action": "log-warning"
+      }
+    }
+  }
+}

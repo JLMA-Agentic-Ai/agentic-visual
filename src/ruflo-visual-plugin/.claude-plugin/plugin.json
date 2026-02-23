@@ -1,0 +1,214 @@
+{
+  "name": "ruflo-visual-plugin",
+  "version": "1.0.0",
+  "description": "Visual Engine Plugin for Claude-Flow - Provides semantic vectorization, AgentDB storage, and intelligent visual analysis for multi-agent workflows with HNSW-indexed visual context retrieval",
+  "author": {
+    "name": "Visual Intelligence Team",
+    "email": "visual-intelligence@claude-flow.ai"
+  },
+  "homepage": "https://github.com/ruvnet/claude-flow/plugins/ruflo-visual-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ruvnet/claude-flow.git",
+    "directory": "plugins/ruflo-visual-plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/ruvnet/claude-flow/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "visual-intelligence",
+    "semantic-vectorization",
+    "agentdb-integration",
+    "hnsw-indexing",
+    "multimodal-llm",
+    "visual-analysis",
+    "hook-driven",
+    "context-enhancement",
+    "visual-memory",
+    "claude-flow-plugin"
+  ],
+  "category": "intelligence",
+  "tags": [
+    "visual",
+    "ai",
+    "vectorization",
+    "memory",
+    "analysis",
+    "multimodal",
+    "hook-automation",
+    "semantic-search",
+    "context-injection"
+  ],
+  "engines": {
+    "claudeCode": ">=2.0.0",
+    "node": ">=20.0.0",
+    "claude-flow": ">=3.0.0-alpha.1"
+  },
+  "pluginSystem": {
+    "version": "3.0",
+    "type": "hook-driven",
+    "integration": "native"
+  },
+  "hooks": {
+    "configFile": "./hooks/hooks.json",
+    "handlers": {
+      "post-file-upload": "./hooks/visual-detector.js",
+      "visual-processing": "./hooks/visual-processor.js",
+      "post-visual-analysis": "./hooks/memory-manager.js",
+      "pre-agent-task": "./hooks/context-injector.js",
+      "plugin-health-check": "./hooks/health-monitor.js"
+    },
+    "performance": {
+      "maxExecutionTime": 500,
+      "targetExecutionTime": 50,
+      "enableDebouncing": true,
+      "debounceWindow": 1000
+    }
+  },
+  "commands": {
+    "namespace": "visual-engine",
+    "commands": [
+      {
+        "name": "analyze",
+        "description": "Manually analyze visual assets and store in AgentDB",
+        "file": "./commands/visual-analyze.md",
+        "aliases": ["analyse", "process"]
+      },
+      {
+        "name": "query",
+        "description": "Search visual contexts using semantic similarity",
+        "file": "./commands/visual-query.md",
+        "aliases": ["search", "find"]
+      },
+      {
+        "name": "status",
+        "description": "Check Visual Engine Plugin health and metrics",
+        "file": "./commands/visual-status.md",
+        "aliases": ["health", "info"]
+      },
+      {
+        "name": "config",
+        "description": "Configure Visual Engine Plugin settings",
+        "file": "./commands/visual-config.md",
+        "aliases": ["settings", "configure"]
+      }
+    ]
+  },
+  "skills": {
+    "autoInvoke": true,
+    "skills": [
+      {
+        "name": "visual-intelligence",
+        "description": "Automatic visual analysis and context enhancement",
+        "path": "./skills/visual-intelligence",
+        "triggers": ["visual-asset-detected", "agent-needs-visual-context"],
+        "priority": "high"
+      }
+    ]
+  },
+  "agents": {
+    "visualProcessor": {
+      "name": "Visual Processor Agent",
+      "description": "Specialized agent for multimodal visual analysis",
+      "file": "./agents/visual-processor.md",
+      "type": "worker",
+      "capabilities": ["visual-analysis", "semantic-extraction", "context-generation"]
+    }
+  },
+  "memory": {
+    "namespaces": [
+      {
+        "name": "visual-contexts",
+        "description": "Semantic embeddings and metadata for visual assets",
+        "indexing": "hnsw",
+        "vector": true,
+        "ttl": null
+      },
+      {
+        "name": "visual-links",
+        "description": "Relationships between visual elements",
+        "indexing": "standard",
+        "vector": false,
+        "ttl": 2592000
+      },
+      {
+        "name": "visual-cache",
+        "description": "Temporary processing results",
+        "indexing": "standard",
+        "vector": false,
+        "ttl": 900
+      }
+    ],
+    "agentDbAccess": {
+      "enabled": true,
+      "permissions": ["read", "write", "search"],
+      "vectorOperations": true
+    }
+  },
+  "processing": {
+    "multimodalLLM": {
+      "provider": "claude",
+      "models": ["claude-3-5-sonnet-20241022", "claude-3-haiku-20240307"],
+      "fallbackModel": "claude-3-haiku-20240307",
+      "maxRetries": 3,
+      "timeout": 10000
+    },
+    "supportedFormats": [
+      "image/jpeg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+      "image/svg+xml",
+      "application/pdf"
+    ],
+    "maxFileSize": "10MB",
+    "processingLimits": {
+      "concurrency": 3,
+      "queueSize": 50,
+      "rateLimit": "10/minute"
+    }
+  },
+  "security": {
+    "sandboxed": true,
+    "fileSystemAccess": "restricted",
+    "networkAccess": "api-only",
+    "encryption": {
+      "storageEncryption": true,
+      "transitEncryption": true
+    }
+  },
+  "monitoring": {
+    "metrics": {
+      "processingTime": true,
+      "successRate": true,
+      "memoryUsage": true,
+      "hookPerformance": true
+    },
+    "healthChecks": {
+      "interval": 60000,
+      "timeout": 5000,
+      "retries": 3
+    }
+  },
+  "compatibility": {
+    "claudeFlow": {
+      "minVersion": "3.0.0-alpha.1",
+      "requiredFeatures": ["hooks", "agentdb", "hnsw"]
+    },
+    "plugins": {
+      "conflicts": [],
+      "dependencies": [],
+      "integrations": ["memory-specialist", "performance-engineer"]
+    }
+  },
+  "development": {
+    "testFramework": "jest",
+    "coverage": {
+      "threshold": 85,
+      "reports": ["text", "lcov", "html"]
+    },
+    "linting": "eslint",
+    "formatting": "prettier"
+  }
+}
