@@ -18,7 +18,7 @@ The Visual Processing Engine follows a modular, high-performance architecture:
 src/visual-processing/
 ├── types.ts                    # Core type definitions
 ├── providers/
-│   └── claude-vision-provider.ts   # Claude 3.5 Sonnet integration
+│   └── claude-vision-provider.ts   # Claude 4.6 Sonnet integration
 ├── cache/
 │   └── vision-cache.ts            # LRU + Redis caching
 ├── engine/
@@ -33,7 +33,7 @@ src/visual-processing/
 ## 🚀 Key Features
 
 ### 1. Multimodal LLM Integration
-- **Production Claude 3.5 Sonnet integration** with real API calls
+- **Production Claude 4.6 Sonnet integration** with real API calls
 - **Semantic analysis** of flowcharts, diagrams, UI mockups, and screenshots
 - **Structured information extraction** (text, relationships, visual hierarchy)
 - **Semantic embedding generation** (1536-dimensional vectors)
@@ -229,7 +229,7 @@ enum ErrorType {
 ## 🔗 Dependencies
 
 ### Production Dependencies
-- `@anthropic-ai/sdk`: Claude 3.5 Sonnet integration
+- `@anthropic-ai/sdk`: Claude 4.6 Sonnet integration
 - `sharp`: Image preprocessing and optimization
 - `lru-cache`: High-performance caching
 - `p-queue`: Concurrent processing management
@@ -264,7 +264,7 @@ NODE_ENV=production
 ## 📋 Success Criteria - ACHIEVED
 
 ✅ **Complete multimodal LLM integration implementation**
-- Production-ready Claude 3.5 Sonnet integration
+- Production-ready Claude 4.6 Sonnet integration
 - Real API calls with proper error handling
 
 ✅ **Semantic vectorization produces high-quality embeddings**

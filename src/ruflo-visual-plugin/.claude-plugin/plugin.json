@@ -149,8 +149,8 @@
   "processing": {
     "multimodalLLM": {
       "provider": "claude",
-      "models": ["claude-3-5-sonnet-20241022", "claude-3-haiku-20240307"],
-      "fallbackModel": "claude-3-haiku-20240307",
+      "models": ["claude-sonnet-4-6", "claude-haiku-4-5-20251001"],
+      "fallbackModel": "claude-haiku-4-5-20251001",
       "maxRetries": 3,
       "timeout": 10000
     },

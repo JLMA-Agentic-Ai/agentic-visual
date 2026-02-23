@@ -322,7 +322,7 @@ export class ProcessingConfigBuilder {
       name,
       apiKey,
       endpoint: options.endpoint,
-      modelVersion: options.modelVersion || 'claude-3-5-sonnet',
+      modelVersion: options.modelVersion || 'claude-sonnet-4-6',
       timeout: options.timeout || 30000
     };
     return this;

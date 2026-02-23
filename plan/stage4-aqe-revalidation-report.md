@@ -114,7 +114,7 @@ src/integration-tests/
 - Event-driven patterns correctly implemented and tested
 
 **Visual Processing Context**: ✅ **FULLY COMPLIANT**
-- Real Anthropic Claude 3.5 Sonnet integration validated
+- Real Anthropic Claude 4.6 Sonnet integration validated
 - Semantic vectorization functional and tested
 - Performance targets exceeded with current architecture
 
@@ -140,7 +140,7 @@ src/integration-tests/
 - All edge cases handled
 
 **F2: Visual Analysis & Interpretation**: ✅ 97% Compliant (Previously 90%)
-- Real Claude 3.5 Sonnet integration confirmed working
+- Real Claude 4.6 Sonnet integration confirmed working
 - Semantic vectorization functional and performance-validated
 - Comprehensive error handling implemented
 

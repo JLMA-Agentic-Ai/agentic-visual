@@ -25,7 +25,7 @@ Manually trigger visual analysis of uploaded assets and store results in AgentDB
 ## Options
 
 - `--force` - Force reanalysis even if asset already processed
-- `--model <model>` - Specify multimodal LLM model (default: claude-3-5-sonnet-20241022)
+- `--model <model>` - Specify multimodal LLM model (default: claude-sonnet-4-6)
 - `--confidence <threshold>` - Minimum confidence threshold (0.0-1.0, default: 0.5)
 - `--store` - Store results in AgentDB (default: true)
 - `--output <format>` - Output format: json, text, summary (default: summary)
@@ -91,12 +91,12 @@ Use /visual-engine:status visual-job-batch-789xyz to check progress
 ### Force Reanalysis
 
 ```
-/visual-engine:analyze --force --model claude-3-haiku-20240307 ./flowchart.svg
+/visual-engine:analyze --force --model claude-haiku-4-5-20251001 ./flowchart.svg
 ```
 
 **Output:**
 ```
-🔄 Reanalyzing with claude-3-haiku-20240307...
+🔄 Reanalyzing with claude-haiku-4-5-20251001...
 
 Previous Analysis: 2024-02-20 14:30 (confidence: 0.65)
 New Analysis: 2024-02-22 20:45 (confidence: 0.73)
@@ -161,7 +161,7 @@ Updated in AgentDB: visual-contexts namespace
   },
   "processingMetadata": {
     "processingTime": 2.8,
-    "llmModel": "claude-3-5-sonnet-20241022",
+    "llmModel": "claude-sonnet-4-6",
     "tokensUsed": 1250,
     "cacheHit": false
   }
@@ -225,7 +225,7 @@ Partial results available with --force --confidence 0.3
 
 1. **Large Files**: Use `--async` for files >5MB
 2. **Batch Processing**: Process multiple files in one command
-3. **Model Selection**: Use `claude-3-haiku-20240307` for faster, lower-cost analysis
+3. **Model Selection**: Use `claude-haiku-4-5-20251001` for faster, lower-cost analysis
 4. **Confidence Threshold**: Lower `--confidence` for better recall, higher for precision
 5. **Force Reanalysis**: Only use `--force` when necessary to avoid redundant processing
 
@@ -264,7 +264,7 @@ Value:
   processingMetadata:
     processedAt: 2024-02-22T20:45:30Z
     processingTime: 2.8
-    llmModel: claude-3-5-sonnet-20241022
+    llmModel: claude-sonnet-4-6
 ```
 
 ## Security Considerations

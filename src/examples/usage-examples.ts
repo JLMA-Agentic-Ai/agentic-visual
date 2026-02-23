@@ -12,9 +12,9 @@ export async function basicUsageExample(): Promise<void> {
   // Create configuration using the builder pattern
   const config = ProcessingConfigBuilder
     .create()
-    .withProvider('claude-3.5-sonnet', process.env.ANTHROPIC_API_KEY!, {
+    .withProvider('claude-4.6-sonnet', process.env.ANTHROPIC_API_KEY!, {
       timeout: 30000,
-      modelVersion: 'claude-3-5-sonnet'
+      modelVersion: 'claude-sonnet-4-6'
     })
     .withCaching('memory', {
       ttl: 3600000, // 1 hour cache
@@ -108,7 +108,7 @@ export async function basicUsageExample(): Promise<void> {
 export async function batchProcessingExample(): Promise<void> {
   const config = ProcessingConfigBuilder
     .create()
-    .withProvider('claude-3.5-sonnet', process.env.ANTHROPIC_API_KEY!)
+    .withProvider('claude-4.6-sonnet', process.env.ANTHROPIC_API_KEY!)
     .withCaching('memory')
     .withProcessingLimits({ maxConcurrentRequests: 3, batchSize: 5 })
     .build();
@@ -185,7 +185,7 @@ export async function batchProcessingExample(): Promise<void> {
 export async function advancedProcessingExample(): Promise<void> {
   const config = ProcessingConfigBuilder
     .create()
-    .withProvider('claude-3.5-sonnet', process.env.ANTHROPIC_API_KEY!, {
+    .withProvider('claude-4.6-sonnet', process.env.ANTHROPIC_API_KEY!, {
       timeout: 45000 // Longer timeout for complex processing
     })
     .withCaching('memory', {
@@ -293,7 +293,7 @@ export async function advancedProcessingExample(): Promise<void> {
 export async function monitoringExample(): Promise<void> {
   const config = ProcessingConfigBuilder
     .create()
-    .withProvider('claude-3.5-sonnet', process.env.ANTHROPIC_API_KEY!)
+    .withProvider('claude-4.6-sonnet', process.env.ANTHROPIC_API_KEY!)
     .withCaching('memory')
     .withProcessingLimits({ maxConcurrentRequests: 10 })
     .withPerformanceSettings({ enableMetrics: true, enableProfiling: true })
@@ -368,7 +368,7 @@ export async function agentDbIntegrationExample(): Promise<void> {
 
   const config = ProcessingConfigBuilder
     .create()
-    .withProvider('claude-3.5-sonnet', process.env.ANTHROPIC_API_KEY!)
+    .withProvider('claude-4.6-sonnet', process.env.ANTHROPIC_API_KEY!)
     .withCaching('memory')
     .build();
 

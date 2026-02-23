@@ -1,5 +1,5 @@
 /**
- * Claude 3.5 Sonnet Vision Provider
+ * Claude 4.6 Sonnet Vision Provider
  * Production integration with Anthropic's multimodal LLM for semantic visual analysis
  */
 
@@ -21,7 +21,7 @@ import {
 } from '../types.js';
 
 export class ClaudeVisionProvider implements VisionProvider {
-  public readonly name = 'claude-3.5-sonnet';
+  public readonly name = 'claude-4.6-sonnet';
   private client: Anthropic;
   private readonly apiVersion = '2024-02-15';
 
@@ -49,7 +49,7 @@ export class ClaudeVisionProvider implements VisionProvider {
       const prompt = this.buildAnalysisPrompt(request.analysisType, request.options);
 
       const response = await this.client.messages.create({
-        model: 'claude-3-5-sonnet-20241022',
+        model: 'claude-sonnet-4-6',
         max_tokens: request.options?.maxTokens || this.config.maxTokens,
         temperature: request.options?.temperature || 0.1,
         messages: [{
@@ -395,7 +395,7 @@ Respond ONLY with valid JSON.`;
     try {
       // Simple health check - attempt to create a minimal request
       await this.client.messages.create({
-        model: 'claude-3-5-sonnet-20241022',
+        model: 'claude-sonnet-4-6',
         max_tokens: 1,
         messages: [{ role: 'user', content: 'ping' }]
       });

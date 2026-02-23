@@ -12,7 +12,7 @@ The Visual Engine Plugin (`ruflo-visual-plugin`) is a specialized extension for 
 ## Problem Statement
 
 ### Current Situation
-Claude-Flow's multi-agent systems use powerful multimodal models (like Claude 3.5 Sonnet) natively capable of understanding images. However, when complex visual assets (architecture diagrams, UI mockups, flowcharts) are introduced into an active swarm:
+Claude-Flow's multi-agent systems use powerful multimodal models (like Claude 4.6 Sonnet) natively capable of understanding images. However, when complex visual assets (architecture diagrams, UI mockups, flowcharts) are introduced into an active swarm:
 - The raw image binary is passed to each agent independently.
 - Agents consume massive amounts of tokens re-analyzing the same image across every prompt.
 - The visual knowledge cannot be efficiently searched or referenced later by other swarms without reloading the heavy image file.
